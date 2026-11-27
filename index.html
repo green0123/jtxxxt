@@ -11093,7 +11093,32 @@ CREATE INDEX IF NOT EXISTS idx_shared_data_key ON shared_data(data_key);
 
   <!-- ============================================================
        设计系统层（UI 排版优化）
-       放在 </body> 之前，是为了确保它在 Tailwind CDN 运行时注入的样式表
+       放在 <div id="diag-badge" style="position:fixed;right:10px;bottom:10px;z-index:2147483647;font:500 12px/1.4 system-ui,sans-serif;padding:6px 12px;border-radius:999px;background:#374151;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.28)">v5 checking</div>
+<script>
+(function(){
+  function t(){
+    try{
+      var d=document.createElement('div');
+      d.className='bg-primary text-white';
+      d.style.cssText='position:fixed;left:-9999px;top:0;width:4px;height:4px';
+      document.body.appendChild(d);
+      var bg=getComputedStyle(d).backgroundColor;
+      d.parentNode.removeChild(d);
+      var b=document.getElementById('diag-badge');
+      if(!b) return;
+      var ok=(bg==='rgb(79, 70, 229)');
+      b.textContent='v5 | CSS '+(ok?'OK':'FAIL '+bg)+' | sheets:'+document.styleSheets.length;
+      b.style.background=ok?'#065f46':'#991b1b';
+    }catch(e){
+      var b2=document.getElementById('diag-badge');
+      if(b2){ b2.textContent='v5 | ERR '+e.message; b2.style.background='#991b1b'; }
+    }
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',t); } else { setTimeout(t,200); }
+  setTimeout(t,2500);
+})();
+</script>
+</body> 之前，是为了确保它在 Tailwind CDN 运行时注入的样式表
        之后生效（文档顺序靠后 = 同优先级时胜出）。
        原则：只改视觉，不动任何布局结构与交互逻辑。
        ============================================================ -->
@@ -11327,4 +11352,29 @@ CREATE INDEX IF NOT EXISTS idx_shared_data_key ON shared_data(data_key);
       });
     })();
   </script>
+<div id="diag-badge" style="position:fixed;right:10px;bottom:10px;z-index:2147483647;font:500 12px/1.4 system-ui,sans-serif;padding:6px 12px;border-radius:999px;background:#374151;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.28)">v5 checking</div>
+<script>
+(function(){
+  function t(){
+    try{
+      var d=document.createElement('div');
+      d.className='bg-primary text-white';
+      d.style.cssText='position:fixed;left:-9999px;top:0;width:4px;height:4px';
+      document.body.appendChild(d);
+      var bg=getComputedStyle(d).backgroundColor;
+      d.parentNode.removeChild(d);
+      var b=document.getElementById('diag-badge');
+      if(!b) return;
+      var ok=(bg==='rgb(79, 70, 229)');
+      b.textContent='v5 | CSS '+(ok?'OK':'FAIL '+bg)+' | sheets:'+document.styleSheets.length;
+      b.style.background=ok?'#065f46':'#991b1b';
+    }catch(e){
+      var b2=document.getElementById('diag-badge');
+      if(b2){ b2.textContent='v5 | ERR '+e.message; b2.style.background='#991b1b'; }
+    }
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',t); } else { setTimeout(t,200); }
+  setTimeout(t,2500);
+})();
+</script>
 </body></html>
